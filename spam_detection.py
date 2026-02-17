@@ -27,9 +27,8 @@ print("=" * 60)
 print("SPAM EMAIL DETECTION USING NAIVE BAYES")
 print("=" * 60)
 
-# ============================================================
+
 # STEP 1: LOAD DATASET
-# ============================================================
 print("\n[STEP 1] Loading Dataset...")
 
 # Sample ham messages (legitimate)
@@ -132,9 +131,7 @@ plt.savefig('../screenshots/01_dataset_sample.png', dpi=150, bbox_inches='tight'
 plt.close()
 print("\n✓ Screenshot saved: 01_dataset_sample.png")
 
-# ============================================================
 # STEP 2: DATA PREPROCESSING
-# ============================================================
 print("\n" + "=" * 60)
 print("[STEP 2] Data Preprocessing...")
 print("=" * 60)
@@ -168,9 +165,7 @@ for i in range(3):
     print(f"Processed: {df.iloc[i]['processed_message']}")
     print(f"Label: {df.iloc[i]['label']} ({df.iloc[i]['label_binary']})")
 
-# ============================================================
 # STEP 3: FEATURE EXTRACTION (TF-IDF)
-# ============================================================
 print("\n" + "=" * 60)
 print("[STEP 3] Feature Extraction using TF-IDF...")
 print("=" * 60)
@@ -187,9 +182,8 @@ print(f"  - Feature matrix shape: {X.shape}")
 print(f"  - Number of features: {X.shape[1]}")
 print(f"  - Vocabulary size: {len(tfidf.vocabulary_)}")
 
-# ============================================================
 # STEP 4: TRAIN-TEST SPLIT
-# ============================================================
+
 print("\n" + "=" * 60)
 print("[STEP 4] Splitting Data...")
 print("=" * 60)
@@ -204,9 +198,7 @@ print(f"  - Test set: {X_test.shape[0]} samples")
 print(f"  - Training spam ratio: {y_train.mean():.2%}")
 print(f"  - Test spam ratio: {y_test.mean():.2%}")
 
-# ============================================================
 # STEP 5: MODEL TRAINING (NAIVE BAYES)
-# ============================================================
 print("\n" + "=" * 60)
 print("[STEP 5] Training Naive Bayes Classifier...")
 print("=" * 60)
@@ -221,9 +213,8 @@ print(f"  - Alpha (smoothing): {nb_model.alpha}")
 print(f"  - Fit prior: {nb_model.fit_prior}")
 print(f"  - Class priors: {nb_model.class_prior}")
 
-# ============================================================
 # STEP 6: PREDICTIONS
-# ============================================================
+
 print("\n" + "=" * 60)
 print("[STEP 6] Making Predictions...")
 print("=" * 60)
@@ -233,9 +224,7 @@ y_pred_proba = nb_model.predict_proba(X_test)
 
 print("✓ Predictions completed!")
 
-# ============================================================
 # STEP 7: EVALUATION
-# ============================================================
 print("\n" + "=" * 60)
 print("[STEP 7] Model Evaluation...")
 print("=" * 60)
@@ -261,9 +250,7 @@ print("-" * 40)
 print("\nDetailed Classification Report:")
 print(classification_report(y_test, y_pred, target_names=['Ham', 'Spam']))
 
-# ============================================================
 # STEP 8: CONFUSION MATRIX
-# ============================================================
 print("\n" + "=" * 60)
 print("[STEP 8] Confusion Matrix...")
 print("=" * 60)
@@ -300,9 +287,7 @@ plt.savefig('../screenshots/02_confusion_matrix.png', dpi=150, bbox_inches='tigh
 plt.close()
 print("\n✓ Screenshot saved: 02_confusion_matrix.png")
 
-# ============================================================
 # STEP 9: DATA DISTRIBUTION VISUALIZATION
-# ============================================================
 print("\n" + "=" * 60)
 print("[STEP 9] Creating Visualizations...")
 print("=" * 60)
@@ -343,9 +328,7 @@ plt.savefig('../screenshots/03_data_distribution.png', dpi=150, bbox_inches='tig
 plt.close()
 print("✓ Screenshot saved: 03_data_distribution.png")
 
-# ============================================================
 # STEP 10: SAMPLE PREDICTIONS
-# ============================================================
 print("\n" + "=" * 60)
 print("[STEP 10] Sample Predictions...")
 print("=" * 60)
@@ -376,9 +359,7 @@ if len(incorrect) > 0:
         print(f"  Actual: {row['label'].upper()} | Predicted: {row['predicted_label'].upper()}")
         print()
 
-# ============================================================
 # SUMMARY
-# ============================================================
 print("\n" + "=" * 60)
 print("PROJECT SUMMARY")
 print("=" * 60)
